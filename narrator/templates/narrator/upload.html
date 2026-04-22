@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Scene Narrator AI</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            width: 900px;
+            max-width: 95%;
+        }
+
+        .card {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        p {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-bottom: 15px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.03);
+        }
+
+        .result {
+            margin-top: 15px;
+            background: rgba(0,0,0,0.35);
+            padding: 15px;
+            border-radius: 12px;
+            max-height: 450px;
+            overflow-y: auto;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #06b6d4;
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-size: 12px;
+            margin: 2px;
+        }
+
+        .terminal {
+            background: #0b1220;
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #22c55e;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .terminal h3 {
+            color: #60a5fa;
+            margin-top: 0;
+        }
+
+        .log {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT PANEL -->
+    <div class="card">
+        <h1>🧠 Scene Narrator AI</h1>
+        <p>Upload an image → AI detects objects → generates story</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="image" required>
+            <button type="submit" onclick="addLog('Image submitted for analysis...')">Analyze Image</button>
+        </form>
+
+        <!-- ALWAYS SHOW RESULT AREA -->
+        <div class="result">
+            <h3>📷 Uploaded Image</h3>
+            {% if image_url %}
+                <img src="{{ image_url }}">
+            {% else %}
+                <p>No image uploaded yet.</p>
+            {% endif %}
+
+            <h3>🔍 Detected Objects</h3>
+            {% if objects %}
+                <p>
+                    {% for obj in objects %}
+                        <span class="tag">{{ obj }}</span>
+                    {% endfor %}
+                </p>
+            {% else %}
+                <p>No objects detected yet.</p>
+            {% endif %}
+
+            <h3>📝 Scene Description</h3>
+            <p>{% if result %}{{ result }}{% else %}Waiting for analysis...{% endif %}</p>
+        </div>
+    </div>
+
+    <!-- RIGHT PANEL (TERMINAL) -->
+    <div class="card terminal">
+        <h3>🖥️ System Terminal</h3>
+        <div id="terminalLog" class="log">System ready...\nWaiting for input...</div>
+    </div>
+
+</div>
+
+<script>
+    function addLog(message) {
+        const terminal = document.getElementById('terminalLog');
+        const time = new Date().toLocaleTimeString();
+        terminal.innerText += `\n[${time}] ${message}`;
+        terminal.scrollTop = terminal.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
