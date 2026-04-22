@@ -30,6 +30,4 @@ This project combines **Computer Vision + AI Language Generation** to bridge vis
 - Flask (or Django)
 - HTML, CSS, JavaScript
 
----
 
-## 📁 Project Structure
