@@ -27,7 +27,7 @@ This project combines **Computer Vision + AI Language Generation** to bridge vis
 - Python
 - OpenCV
 - YOLO / Deep Learning Models
-- Flask (or Django)
+- Django
 - HTML, CSS, JavaScript
 
 
